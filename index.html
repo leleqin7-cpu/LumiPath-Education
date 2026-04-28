@@ -1,0 +1,402 @@
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600&display=swap');
+body{font-family:'DM Sans',sans-serif;background:#f8f6f1;color:#1c1917}
+
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 2.5rem;background:#fff;border-bottom:1px solid #e8e4dc;position:sticky;top:0;z-index:20}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-mark{width:32px;height:32px;background:#1c3b5a;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-mark svg{width:18px;height:18px;fill:#e8c97e}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.15rem;color:#1c3b5a;font-weight:700}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{text-decoration:none;font-size:0.88rem;font-weight:500;color:#5a5651;letter-spacing:0.02em;transition:color 0.2s}
+.nav-links a:hover{color:#1c3b5a}
+.nav-btn{background:#1c3b5a;color:#fff;border:none;padding:0.55rem 1.4rem;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:600;cursor:pointer;letter-spacing:0.03em;transition:background 0.2s}
+.nav-btn:hover{background:#14304d}
+
+.hero{padding:5rem 2.5rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;max-width:1100px;margin:0 auto}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:#eef3f8;color:#1c3b5a;font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:0.35rem 0.9rem;border-radius:3px;margin-bottom:1.2rem}
+.hero-eyebrow span{width:6px;height:6px;border-radius:50%;background:#e8c97e;display:inline-block}
+.hero h1{font-family:'Playfair Display',serif;font-size:3rem;line-height:1.15;color:#1c1917;margin-bottom:1.2rem;font-weight:700}
+.hero h1 em{color:#1c3b5a;font-style:italic}
+.hero-sub{font-size:1rem;color:#6b6660;line-height:1.75;margin-bottom:2rem;font-weight:300;max-width:440px}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-dark{background:#1c3b5a;color:#fff;border:none;padding:0.8rem 1.8rem;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:600;cursor:pointer;transition:background 0.2s}
+.btn-dark:hover{background:#14304d}
+.btn-light{background:transparent;color:#1c3b5a;border:1.5px solid #1c3b5a;padding:0.8rem 1.8rem;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:600;cursor:pointer;transition:all 0.2s}
+.btn-light:hover{background:#eef3f8}
+.hero-visual{background:#1c3b5a;border-radius:12px;padding:2rem;color:#fff}
+.hero-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.hstat{background:rgba(255,255,255,0.07);border-radius:8px;padding:1.25rem;border:1px solid rgba(255,255,255,0.12)}
+.hstat-num{font-family:'Playfair Display',serif;font-size:2.2rem;color:#e8c97e;font-weight:700;display:block}
+.hstat-label{font-size:0.8rem;color:rgba(255,255,255,0.65);margin-top:4px;display:block;font-weight:400}
+.hero-schools{margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.12)}
+.hero-schools p{font-size:0.75rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.8rem;font-weight:500}
+.school-tags{display:flex;flex-wrap:wrap;gap:0.5rem}
+.school-tag{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.85);font-size:0.78rem;padding:0.3rem 0.7rem;border-radius:3px;font-weight:500}
+
+.divider{height:1px;background:#e8e4dc;margin:0 2.5rem}
+
+.section{padding:4rem 2.5rem;max-width:1100px;margin:0 auto}
+.eyebrow{font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#1c3b5a;margin-bottom:0.6rem}
+.section-title{font-family:'Playfair Display',serif;font-size:2rem;color:#1c1917;margin-bottom:0.6rem;font-weight:700}
+.section-sub{color:#6b6660;font-size:0.95rem;line-height:1.7;max-width:520px;font-weight:300;margin-bottom:2.5rem}
+
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem}
+.service-card{background:#fff;border-radius:10px;border:1px solid #e8e4dc;padding:1.5rem;transition:border-color 0.2s}
+.service-card:hover{border-color:#1c3b5a}
+.svc-num{font-family:'Playfair Display',serif;font-size:1.8rem;color:#e8c97e;font-weight:700;margin-bottom:0.75rem;line-height:1}
+.svc-title{font-size:0.95rem;font-weight:600;color:#1c1917;margin-bottom:0.5rem}
+.svc-desc{font-size:0.83rem;color:#6b6660;line-height:1.65;font-weight:300}
+
+.process-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;position:relative}
+.process-step{padding:1.5rem;border-left:2px solid #e8e4dc;position:relative}
+.process-step:first-child{border-left:2px solid #1c3b5a}
+.step-dot{width:10px;height:10px;border-radius:50%;background:#e8e4dc;position:absolute;left:-6px;top:1.75rem}
+.process-step:first-child .step-dot{background:#1c3b5a}
+.step-num{font-size:0.72rem;font-weight:600;letter-spacing:0.08em;color:#b8b4ae;text-transform:uppercase;margin-bottom:0.5rem}
+.step-title{font-size:0.9rem;font-weight:600;color:#1c1917;margin-bottom:0.35rem}
+.step-desc{font-size:0.8rem;color:#6b6660;line-height:1.6;font-weight:300}
+
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem}
+.price-card{background:#fff;border:1px solid #e8e4dc;border-radius:10px;padding:1.75rem}
+.price-card.featured{border:2px solid #1c3b5a;position:relative}
+.featured-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#1c3b5a;color:#e8c97e;font-size:0.72rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;padding:0.25rem 0.85rem;border-radius:50px;white-space:nowrap}
+.price-tier{font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#6b6660;margin-bottom:0.5rem}
+.price-amount{font-family:'Playfair Display',serif;font-size:2.2rem;color:#1c1917;font-weight:700;margin-bottom:0.25rem}
+.price-note{font-size:0.78rem;color:#b8b4ae;margin-bottom:1.25rem;font-weight:300}
+.price-divider{height:1px;background:#e8e4dc;margin-bottom:1.25rem}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:0.55rem;margin-bottom:1.5rem}
+.price-features li{font-size:0.83rem;color:#5a5651;font-weight:400;padding-left:1.1rem;position:relative}
+.price-features li::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:5px;height:5px;border-radius:50%;background:#1c3b5a}
+.price-btn{width:100%;padding:0.7rem;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:600;cursor:pointer;transition:all 0.2s;letter-spacing:0.02em}
+.price-btn-outline{background:transparent;border:1.5px solid #1c3b5a;color:#1c3b5a}
+.price-btn-outline:hover{background:#eef3f8}
+.price-btn-filled{background:#1c3b5a;border:none;color:#fff}
+.price-btn-filled:hover{background:#14304d}
+
+.testimonials-wrap{background:#1c3b5a;border-radius:16px;padding:3rem;margin:0 2.5rem}
+.testimonials-wrap .eyebrow{color:#e8c97e}
+.testimonials-wrap .section-title{color:#fff;margin-bottom:2rem}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.testi-card{background:rgba(255,255,255,0.07);border-radius:8px;border:1px solid rgba(255,255,255,0.1);padding:1.5rem}
+.testi-quote{font-size:0.88rem;color:rgba(255,255,255,0.85);line-height:1.7;margin-bottom:1.25rem;font-style:italic;font-family:'Playfair Display',serif;font-weight:400}
+.testi-flag{display:inline-block;font-size:0.95rem;margin-right:6px}
+.testi-name{font-size:0.83rem;font-weight:600;color:#e8c97e}
+.testi-detail{font-size:0.77rem;color:rgba(255,255,255,0.45);margin-top:2px;font-weight:300}
+.admit-badge{display:inline-block;background:rgba(232,201,126,0.15);color:#e8c97e;font-size:0.72rem;font-weight:600;padding:0.2rem 0.6rem;border-radius:3px;margin-bottom:0.75rem;letter-spacing:0.05em;text-transform:uppercase}
+
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-img-placeholder{background:#1c3b5a;border-radius:12px;height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem}
+.about-img-placeholder p{color:rgba(255,255,255,0.4);font-size:0.85rem}
+.advisor-initials{width:64px;height:64px;border-radius:50%;background:#e8c97e;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:#1c3b5a}
+.about-detail{display:flex;flex-direction:column;gap:1rem}
+.about-item{display:flex;gap:1rem;align-items:flex-start}
+.about-icon{width:36px;height:36px;border-radius:6px;background:#eef3f8;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.about-icon svg{width:16px;height:16px;fill:#1c3b5a}
+.about-item-title{font-size:0.88rem;font-weight:600;color:#1c1917;margin-bottom:2px}
+.about-item-desc{font-size:0.82rem;color:#6b6660;line-height:1.6;font-weight:300}
+
+.booking-wrap{background:#fff;border-radius:16px;border:1px solid #e8e4dc;padding:2.5rem;margin:0 2.5rem}
+.booking-inner{display:grid;grid-template-columns:1fr 1.4fr;gap:3rem;align-items:start}
+.booking-info h2{font-family:'Playfair Display',serif;font-size:1.6rem;color:#1c1917;margin-bottom:0.75rem;font-weight:700}
+.booking-info p{font-size:0.88rem;color:#6b6660;line-height:1.7;font-weight:300;margin-bottom:1.5rem}
+.booking-bullets{list-style:none;display:flex;flex-direction:column;gap:0.6rem}
+.booking-bullets li{font-size:0.83rem;color:#5a5651;padding-left:1.1rem;position:relative;font-weight:400}
+.booking-bullets li::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:5px;height:5px;border-radius:50%;background:#e8c97e}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-group{display:flex;flex-direction:column;gap:0.35rem;margin-bottom:1rem}
+.form-group label{font-size:0.78rem;font-weight:600;color:#5a5651;letter-spacing:0.04em;text-transform:uppercase}
+.form-group input,.form-group select,.form-group textarea{padding:0.65rem 0.9rem;border:1px solid #ddd8d0;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:0.88rem;color:#1c1917;background:#fafaf8;transition:border-color 0.2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:#1c3b5a}
+.form-group textarea{resize:vertical;min-height:90px}
+.submit-btn{width:100%;background:#1c3b5a;color:#fff;border:none;padding:0.9rem;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:600;cursor:pointer;letter-spacing:0.03em;transition:background 0.2s}
+.submit-btn:hover{background:#14304d}
+.form-note{font-size:0.75rem;color:#b8b4ae;text-align:center;margin-top:0.75rem;font-weight:300}
+
+footer{background:#1c1917;color:rgba(255,255,255,0.5);padding:2rem 2.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-top:4rem}
+footer .logo-text{color:#e8c97e;font-family:'Playfair Display',serif}
+footer p{font-size:0.8rem}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{text-decoration:none;color:rgba(255,255,255,0.4);font-size:0.8rem;transition:color 0.2s}
+.footer-links a:hover{color:rgba(255,255,255,0.8)}
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">College consulting service website for international students</h2>
+
+<nav>
+  <div class="logo-wrap">
+    <div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+    <span class="logo-text">Meridian Admissions</span>
+  </div>
+  <div class="nav-links">
+    <a href="#">Services</a>
+    <a href="#">Process</a>
+    <a href="#">Pricing</a>
+    <a href="#">About</a>
+    <button class="nav-btn">Book a free call</button>
+  </div>
+</nav>
+
+<div style="max-width:1100px;margin:0 auto">
+  <div class="hero">
+    <div>
+      <div class="hero-eyebrow"><span></span>For international students</div>
+      <h1>Your dream <em>US university</em> is within reach.</h1>
+      <p class="hero-sub">Expert college consulting tailored for international students — from school selection and essays to visa guidance and scholarship strategy.</p>
+      <div class="hero-actions">
+        <button class="btn-dark">Book a free consultation</button>
+        <button class="btn-light">View our results</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-stat-grid">
+        <div class="hstat"><span class="hstat-num">94%</span><span class="hstat-label">Acceptance rate to top-30 schools</span></div>
+        <div class="hstat"><span class="hstat-num">$2.4M</span><span class="hstat-label">Scholarships secured in 2024</span></div>
+        <div class="hstat"><span class="hstat-num">38</span><span class="hstat-label">Countries served</span></div>
+        <div class="hstat"><span class="hstat-num">12 yrs</span><span class="hstat-label">Average advisor experience</span></div>
+      </div>
+      <div class="hero-schools">
+        <p>Recent acceptances</p>
+        <div class="school-tags">
+          <span class="school-tag">MIT</span><span class="school-tag">Yale</span><span class="school-tag">Columbia</span><span class="school-tag">UChicago</span><span class="school-tag">Duke</span><span class="school-tag">UCLA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div style="max-width:1100px;margin:0 auto">
+  <div class="section">
+    <div class="eyebrow">What we offer</div>
+    <div class="section-title">Full-spectrum support,<br>start to finish.</div>
+    <div class="section-sub">Every service is designed around the unique challenges international students face when applying to US universities.</div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="svc-num">01</div>
+        <div class="svc-title">School selection strategy</div>
+        <div class="svc-desc">Data-driven school lists balancing reach, match, and safety — tailored to your profile, major, and visa goals.</div>
+      </div>
+      <div class="service-card">
+        <div class="svc-num">02</div>
+        <div class="svc-title">Essay coaching</div>
+        <div class="svc-desc">Unlimited rounds of essay feedback. We help your authentic voice shine through every common app and supplement.</div>
+      </div>
+      <div class="service-card">
+        <div class="svc-num">03</div>
+        <div class="svc-title">Test prep guidance</div>
+        <div class="svc-desc">SAT/ACT planning, TOEFL/IELTS strategy, and advice on test-optional policies for international applicants.</div>
+      </div>
+      <div class="service-card">
+        <div class="svc-num">04</div>
+        <div class="svc-title">Scholarship strategy</div>
+        <div class="svc-desc">Identify merit aid, need-based aid, and country-specific scholarships to make your US education affordable.</div>
+      </div>
+      <div class="service-card">
+        <div class="svc-num">05</div>
+        <div class="svc-title">Visa &amp; documentation</div>
+        <div class="svc-desc">F-1 visa prep, financial documentation, and guidance on maintaining status once you arrive.</div>
+      </div>
+      <div class="service-card">
+        <div class="svc-num">06</div>
+        <div class="svc-title">Interview preparation</div>
+        <div class="svc-desc">Mock interviews with feedback for schools that require them, including alumni network interviews.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div style="max-width:1100px;margin:0 auto">
+  <div class="section">
+    <div class="eyebrow">How it works</div>
+    <div class="section-title">A clear path from here to accepted.</div>
+    <div class="section-sub">Our proven four-step process keeps you on track every step of the way.</div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-dot"></div>
+        <div class="step-num">Step 01</div>
+        <div class="step-title">Free discovery call</div>
+        <div class="step-desc">We learn about your goals, grades, and timeline — and recommend the right plan for you.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-dot"></div>
+        <div class="step-num">Step 02</div>
+        <div class="step-title">Profile assessment</div>
+        <div class="step-desc">Deep dive into your academics, activities, and background to build your strongest possible application.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-dot"></div>
+        <div class="step-num">Step 03</div>
+        <div class="step-title">Application execution</div>
+        <div class="step-desc">We guide every element — essays, recommendations, activities, and deadlines — with weekly check-ins.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-dot"></div>
+        <div class="step-num">Step 04</div>
+        <div class="step-title">Decision &amp; beyond</div>
+        <div class="step-desc">Compare offers, optimize financial aid appeals, and prepare for your transition to US campus life.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div style="max-width:1100px;margin:0 auto">
+  <div class="section">
+    <div class="eyebrow">Pricing</div>
+    <div class="section-title">Transparent, all-inclusive plans.</div>
+    <div class="section-sub">No hidden fees. No upsells. Everything you need is included.</div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier">Essentials</div>
+        <div class="price-amount">$2,400</div>
+        <div class="price-note">One-time fee</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li>School list strategy (up to 10 schools)</li>
+          <li>Common App essay review (3 rounds)</li>
+          <li>Activity list feedback</li>
+          <li>Email support throughout</li>
+        </ul>
+        <button class="price-btn price-btn-outline">Get started</button>
+      </div>
+      <div class="price-card featured">
+        <div class="featured-badge">Most popular</div>
+        <div class="price-tier">Comprehensive</div>
+        <div class="price-amount">$5,800</div>
+        <div class="price-note">One-time fee</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li>Everything in Essentials</li>
+          <li>Unlimited essay rounds</li>
+          <li>All supplement essays</li>
+          <li>Scholarship identification</li>
+          <li>Visa documentation guidance</li>
+          <li>Weekly 1:1 advisor sessions</li>
+        </ul>
+        <button class="price-btn price-btn-filled">Get started</button>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">Elite</div>
+        <div class="price-amount">Custom</div>
+        <div class="price-note">Contact for pricing</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li>Everything in Comprehensive</li>
+          <li>Dedicated senior advisor</li>
+          <li>Interview prep &amp; mock sessions</li>
+          <li>Financial aid appeal support</li>
+          <li>Post-admission transition support</li>
+        </ul>
+        <button class="price-btn price-btn-outline">Contact us</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="testimonials-wrap" style="max-width:1100px;margin:0 auto 0">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="eyebrow">Student stories</div>
+    <div class="section-title" style="color:#fff;margin-bottom:2rem">Real results, real students.</div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="admit-badge">Admitted to Columbia</div>
+        <p class="testi-quote">"My advisor understood exactly how to frame my story as a student from South Korea. I never felt like just another application."</p>
+        <div class="testi-name">Ji-woo K. <span style="color:rgba(255,255,255,0.4);font-weight:300;font-size:0.77rem">Seoul, South Korea</span></div>
+        <div class="testi-detail">Computer Science, Class of 2027</div>
+      </div>
+      <div class="testi-card">
+        <div class="admit-badge">Admitted to UCLA + $42k scholarship</div>
+        <p class="testi-quote">"The scholarship strategy alone paid for the consulting fee ten times over. I had no idea how much aid was available to international students."</p>
+        <div class="testi-name">Amara O. <span style="color:rgba(255,255,255,0.4);font-weight:300;font-size:0.77rem">Lagos, Nigeria</span></div>
+        <div class="testi-detail">Economics, Class of 2026</div>
+      </div>
+      <div class="testi-card">
+        <div class="admit-badge">Admitted to UChicago</div>
+        <p class="testi-quote">"I was nervous about the essays — English is my third language. My advisor helped me write something I'm genuinely proud of."</p>
+        <div class="testi-name">Mateus F. <span style="color:rgba(255,255,255,0.4);font-weight:300;font-size:0.77rem">São Paulo, Brazil</span></div>
+        <div class="testi-detail">Philosophy, Class of 2027</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="max-width:1100px;margin:0 auto">
+  <div class="section">
+    <div class="about-wrap">
+      <div>
+        <div class="eyebrow">About us</div>
+        <div class="section-title">Former admissions officers.<br>On your side.</div>
+        <p style="font-size:0.93rem;color:#6b6660;line-height:1.75;font-weight:300;margin-bottom:2rem">Our team of advisors brings firsthand experience from inside top US admissions offices — we know what reviewers are actually looking for when it comes to international applications.</p>
+        <div class="about-detail">
+          <div class="about-item">
+            <div class="about-icon"><svg viewBox="0 0 24 24" stroke="#1c3b5a" stroke-width="2" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div><div class="about-item-title">Former admissions readers</div><div class="about-item-desc">Team members who reviewed applications at Ivy League and top-30 universities.</div></div>
+          </div>
+          <div class="about-item">
+            <div class="about-icon"><svg viewBox="0 0 24 24" stroke="#1c3b5a" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+            <div><div class="about-item-title">International expertise</div><div class="about-item-desc">Deep knowledge of curriculum systems from India, China, Korea, Nigeria, Brazil, and 30+ more.</div></div>
+          </div>
+          <div class="about-item">
+            <div class="about-icon"><svg viewBox="0 0 24 24" stroke="#1c3b5a" stroke-width="2" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <div><div class="about-item-title">Small cohort model</div><div class="about-item-desc">We limit intake so every student gets dedicated, personalized attention — not a conveyor belt.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="about-img-placeholder">
+        <div class="advisor-initials">MA</div>
+        <p>Your photo or team photo here</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div style="max-width:1100px;margin:2.5rem auto">
+  <div class="booking-wrap">
+    <div class="booking-inner">
+      <div class="booking-info">
+        <div class="eyebrow" style="margin-bottom:0.5rem">Free consultation</div>
+        <h2>Let's talk about your goals.</h2>
+        <p>Book a free 30-minute call with one of our advisors. No commitment, no pressure — just an honest conversation about your options.</p>
+        <ul class="booking-bullets">
+          <li>Personalized feedback on your profile</li>
+          <li>Realistic school list recommendations</li>
+          <li>Timeline and next steps</li>
+          <li>Answer all your questions</li>
+        </ul>
+      </div>
+      <div>
+        <div class="form-row">
+          <div class="form-group"><label>First name</label><input type="text" placeholder="Min-jun" /></div>
+          <div class="form-group"><label>Last name</label><input type="text" placeholder="Kim" /></div>
+        </div>
+        <div class="form-group"><label>Email address</label><input type="email" placeholder="you@email.com" /></div>
+        <div class="form-row">
+          <div class="form-group"><label>Country of origin</label><input type="text" placeholder="South Korea" /></div>
+          <div class="form-group"><label>Intended start year</label><select><option>2025</option><option>2026</option><option>2027</option><option>2028</option></select></div>
+        </div>
+        <div class="form-group"><label>Intended major / field</label><input type="text" placeholder="e.g. Computer Science, Business..." /></div>
+        <div class="form-group"><label>Anything else we should know?</label><textarea placeholder="Tell us about your background, goals, or questions..."></textarea></div>
+        <button class="submit-btn" onclick="sendPrompt('The user just submitted a booking form inquiry. What should happen next on a college consulting website?')">Book my free call</button>
+        <p class="form-note">We respond within 24 hours. Your information is never shared.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="logo-text">Meridian Admissions</span>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Contact</a>
+  </div>
+  <p style="font-size:0.78rem">© 2025 Meridian Admissions. All rights reserved.</p>
+</footer>
